@@ -2,7 +2,6 @@
 :ID:       51c719ea-61f1-4677-a4dd-06f9b3af889c
 :END:
 #+title: 2019 Day 10: Monitoring Station
-#+filetags: :python:
 - tags :: [[id:e28a8549-79c6-4060-83a2-a6bcbe0bb09f][aoc2019]] · [[id:c24f193e-a83b-4253-aba8-d5bef70a96c9][Math]]
 
 * Part One

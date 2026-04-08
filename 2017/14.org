@@ -2,7 +2,6 @@
 :ID:       6f432e77-59f9-42e3-a239-f5285e4dcdbe
 :END:
 #+title: 2017 Day 14: Disk Defragmentation
-#+filetags: :python:
 
 - tags :: [[id:a578bf44-af35-4e23-91f9-03cf7d768731][aoc2017]]
 
@@ -45,7 +44,7 @@ Mijn idee hier is om de coordinaten van alle 1-en in een set te plaatsen.
 Vervolgens is het algorithme.
 
 - haal 1 coord uit de set
-- bepaal de region waarin dit coord valt (BFS / floodfill)
+- bepaal de region waarin dit coord valt ([[id:aab4ce4f-8976-4b20-aaa4-8c1feb4c24d7][flood fill]])
 - verhoog counter
 - verwijder alle punten van de region uit de set
 - herhaal totdat de set leeg is

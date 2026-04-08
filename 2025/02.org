@@ -2,7 +2,6 @@
 :ID:       c59f7fea-4970-47a3-ba3b-91def8af28f9
 :END:
 #+title: 2025 Day 2: Gift Shop
-#+filetags: :python:
 
 - tags :: [[id:9ca8d2df-3d97-4829-b2b8-db7e08b504ac][aoc2025]]
 

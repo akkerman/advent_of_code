@@ -2,7 +2,6 @@
 :ID:       95af1129-2de3-4ad3-bfb1-d86e58c7f2e1
 :END:
 #+title: 2019 Day 2: 1202 Program Alarm
-#+filetags: :python:
 - tags :: [[id:e28a8549-79c6-4060-83a2-a6bcbe0bb09f][aoc2019]] · [[id:8cd1ed8f-6f67-41a6-a8cd-577f8b959eac][intcode]]
 
 * Part One

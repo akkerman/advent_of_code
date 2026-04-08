@@ -2,7 +2,6 @@
 :ID:       0a454b90-329f-4f8b-ae48-64e50f25cf8d
 :END:
 #+title: 2018 Day 3: No Matter How You Slice It
-#+filetags: :python:
 - tags :: [[id:858bfcb5-a724-475b-a2fa-c527c7c985d8][aoc2018]]
 
 * Part One

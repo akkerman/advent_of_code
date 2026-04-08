@@ -2,7 +2,6 @@
 :ID:       a85f26c7-2133-455d-b769-a15300d999b5
 :END:
 #+title: 2019 Day 3: Corssed Wires
-#+filetags: :python:
 - tags :: [[id:e28a8549-79c6-4060-83a2-a6bcbe0bb09f][aoc2019]]
 
 * Part One

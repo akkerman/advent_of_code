@@ -5,7 +5,7 @@
 #+options: toc:nil num:nil
 
 
-- tags :: [[id:5b20c534-bad7-4ba2-bcfe-68c39a6f7f1b][aoc2020]]
+- tags :: [[id:5b20c534-bad7-4ba2-bcfe-68c39a6f7f1b][aoc2020]] · [[id:8a5fcefc-68be-4871-934c-7033fcee652c][Cellular automaton]]
 * Part One
 
 I wanted to solve this using set operations. imo it turns out to be extremely expressive and more or less a direct translation from english.

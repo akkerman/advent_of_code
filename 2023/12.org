@@ -2,7 +2,6 @@
 :ID:       9fc61b07-9e42-4b58-9e99-7c577a3755bc
 :END:
 #+title: 2023 Day 12: Hot Springs
-#+filetags: :python:
 
 - tags :: [[id:806c0d8b-70a0-49da-b417-9c75a2d52bbf][aoc2023]] · [[id:28998a92-8554-4fb0-9bfa-ee6265ff6258][Scaling problem]]
 

@@ -2,7 +2,6 @@
 :ID:       7153c1e3-c016-46c3-8496-223545c1a19d
 :END:
 #+title: 2024 Day 1: Historian Hysteria
-#+filetags: :python:
 - tags :: [[id:212a04da-2f2f-42a8-aac3-6cc62a805688][aoc2024]]
 
 * Part One

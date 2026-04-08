@@ -2,7 +2,6 @@
 :ID:       901d075e-677b-417a-a4f8-b738adf8881e
 :END:
 #+title: 2024 Day 18: RAM Run
-#+filetags: :python:
 - tags :: [[id:212a04da-2f2f-42a8-aac3-6cc62a805688][aoc2024]] · [[id:0039e229-d52a-44bb-b027-b9fa80dd8935][simulation]] · [[id:ccd23e17-bc3e-486c-8127-331517a7dc95][BFS]]
 
 * Part One

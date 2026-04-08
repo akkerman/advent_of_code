@@ -2,7 +2,6 @@
 :ID:       c919b441-7f54-4652-a679-4b5bab0debc9
 :END:
 #+title: 2019 Day 22: Slam Shuffle
-#+filetags: :python:
 
 - tags :: [[id:e28a8549-79c6-4060-83a2-a6bcbe0bb09f][aoc2019]]
 

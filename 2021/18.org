@@ -2,7 +2,6 @@
 :ID:       445d0552-3618-499f-a5fa-274124dd5f9a
 :END:
 #+title: 2021 Day 18: Snailfish
-#+filetags: :python:
 
 - tags :: [[id:5bdadd29-0f9f-42c5-9053-c80a4a324eff][aoc2021]]
 

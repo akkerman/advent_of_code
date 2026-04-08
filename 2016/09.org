@@ -2,7 +2,6 @@
 :ID:       49c59157-05e9-4676-9348-007dbda892e7
 :END:
 #+title: 2016 Day 9: Explosives in Cyberspace
-#+filetags: :python:
 - tags :: [[id:7fb73857-09f6-4a05-a470-aec9ac226993][aoc2016]] · [[id:28998a92-8554-4fb0-9bfa-ee6265ff6258][Scaling problem]]
 
 * Part One

@@ -2,7 +2,6 @@
 :ID:       d34e249b-bc09-4108-903f-9ce0bc5b940b
 :END:
 #+title: 2019 Day 4: Secure Container
-#+filetags: :python:
 - tags :: [[id:e28a8549-79c6-4060-83a2-a6bcbe0bb09f][aoc2019]]
 
 * Part One

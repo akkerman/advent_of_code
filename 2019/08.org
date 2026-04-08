@@ -2,7 +2,6 @@
 :ID:       aa99065c-01ab-4433-8b87-ddb48ce0b469
 :END:
 #+title: 2019 Day 8: Space Image Format
-#+filetags: :python:
 - tags :: [[id:e28a8549-79c6-4060-83a2-a6bcbe0bb09f][aoc2019]]
 
 * Part One

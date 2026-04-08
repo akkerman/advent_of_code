@@ -33,7 +33,7 @@ So in order to determine the area of the /outside/ of the rock we need to model 
 *Steps*
 1. determine the minimum and maximum points of all rocks \\
    The goal is to use these points (min-1 and max+1) as a bounding box (cube) around the rock
-2. Depth first search all /water/. \\
+2. [[id:aab4ce4f-8976-4b20-aaa4-8c1feb4c24d7][Flood fill]] all /water/ via BFS. \\
    A neigbour of a water cube is /inside/ the bounding box if it is unequal to rock.
    we need to stop at rock to prevent going /through/ the rock.
 3. for all cubes of water figure out how many sides touch rock. \\

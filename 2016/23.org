@@ -2,7 +2,6 @@
 :ID:       2d9980c9-686e-43bf-95fe-c777c788e4cd
 :END:
 #+title: 2016 Day 23: Safe Cracking
-#+filetags: :python:
 
 - tags :: [[id:7fb73857-09f6-4a05-a470-aec9ac226993][aoc2016]]
 

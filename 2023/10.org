@@ -28,7 +28,7 @@ horizontaal en vertikaal?
 
 Een andere aanpak is realiseren dat, als je over de pijpen heen zou kunnen
 stappen, je een oneven aantal pijpen tegenkomt als je in de lus bent en een even
-aantal (evt 0) als je er buiten zit.
+aantal (evt 0) als je er buiten zit. Dit is het [[id:23354d64-7cb9-44c0-8c94-7f1806b2c2ae][ray casting algorithm]].
 
 In princiepe zou je dan gewoon de puntjes  in het veld af moeten gaan en dan de kruispunten tellen.
 

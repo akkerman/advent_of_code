@@ -2,7 +2,6 @@
 :ID:       c7a78d9c-bf47-41a8-827d-2845e2ad4f0a
 :END:
 #+title: 2022 Day 23: Unstable Diffusion
-#+filetags: :python:
 
 - tags :: [[id:aec0815f-5cba-459c-8e9c-4fa09d87a446][aoc2022]]
  · [[id:8a5fcefc-68be-4871-934c-7033fcee652c][Cellular automaton]]

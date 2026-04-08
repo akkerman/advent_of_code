@@ -2,7 +2,6 @@
 :ID:       08fe7484-1db4-4109-bce1-10c51448fd19
 :END:
 #+title: 2016 Day 24: Air Duct Spelunking
-#+filetags: :python:
 
 - tags :: [[id:7fb73857-09f6-4a05-a470-aec9ac226993][aoc2016]]
 

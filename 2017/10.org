@@ -2,7 +2,6 @@
 :ID:       c3e28bbc-2407-49a6-b4f4-ce2c8aaf18ee
 :END:
 #+title: 2017 Day 10: Knot Hash
-#+filetags: :python:
 
 - tags :: [[id:a578bf44-af35-4e23-91f9-03cf7d768731][aoc2017]]
 

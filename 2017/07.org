@@ -2,7 +2,6 @@
 :ID:       1f4debb5-9cbf-4333-92bd-e8d15896ac59
 :END:
 #+title: 2017 Day 7: Recursive Circus
-#+filetags: :python:
 - tags :: [[id:a578bf44-af35-4e23-91f9-03cf7d768731][aoc2017]]
 
 * Part One

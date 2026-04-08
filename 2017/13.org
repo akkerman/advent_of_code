@@ -2,7 +2,6 @@
 :ID:       a21e87a0-40ac-4b54-b5d3-c57d4f1f868a
 :END:
 #+title: 2017 Day 13: Packet Scanners
-#+filetags: :python:
 
 - tags :: [[id:a578bf44-af35-4e23-91f9-03cf7d768731][aoc2017]]
 

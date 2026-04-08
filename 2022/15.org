@@ -46,7 +46,7 @@ In the evening I had time again and shortly before 8pm the solution was given.
 
 The idea is to keep a record of intersecting line segments for each beacon.
 
-For each line calculate the 26 line segments ~[from, to]~. sort them by ~from~ and reduce them to one line, by calculating overlap. There are a few options for overlapping segments A and B.
+For each line calculate the 26 line segments ~[from, to]~. sort them by ~from~ and reduce them to one line via [[id:45523c3d-29b0-4bc5-810b-f4a02974dfaf][interval merging]], by calculating overlap. There are a few options for overlapping segments A and B.
 
 1. Segment B is in A - keep A
 2. Segment B starts before A ends, keep one new segment from the start of A to the end of B

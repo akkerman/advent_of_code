@@ -2,7 +2,6 @@
 :ID:       51421251-610e-4645-bd07-f5e47226755b
 :END:
 #+title: 2017 Day 11: Hex Ed
-#+filetags: :python:
 
 
 - tags :: [[id:a578bf44-af35-4e23-91f9-03cf7d768731][aoc2017]] · [[id:28354edc-0a99-47bf-b6c1-e6f781b4f3f2][hex grid]]

@@ -2,7 +2,6 @@
 :ID:       80c6bce4-b46e-4496-bc65-c24f2fd1dad8
 :END:
 #+title: 2015 Day 22: Wizard Simulator 20XX
-#+filetags: :python:
 
 - tags :: [[id:3a7e770c-69c5-4264-9fc8-58523282afe7][aoc2015]]
 
@@ -26,7 +25,7 @@ alle regels van volgorde bevat die te maken hebben met de turn-based-gameplay.
 ** Cache
 Omdat eea nogal lang duurt want alle states worden nagelopen met een [[id:ea19be69-54e4-4d9d-a3bc-3b64c3b0dde1][DFS]] heb ik
 een functie gemaakt die alle bewegende delen in een state tuple kan zetten zodat
-het antwoord van een beurt gecached kan worden.
+het antwoord van een beurt [[id:9ba8b4a5-8a58-46ca-9dc9-17473bde90aa][gecached]] kan worden.
 
 Voor de ~Spell~ classes is nl het enige wat relevant is voor een state de stand van de timer.
 Armor van de Player bv is helemaal niet relevant want het is een afgeleide van de stand van 1 vd timers.

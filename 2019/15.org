@@ -2,7 +2,6 @@
 :ID:       900d141c-f05d-4f3d-9d1b-606846ca735c
 :END:
 #+title: 2019 Day 15: Oxygen System
-#+filetags: :python:
 
 - tags :: [[id:e28a8549-79c6-4060-83a2-a6bcbe0bb09f][aoc2019]] · [[id:8cd1ed8f-6f67-41a6-a8cd-577f8b959eac][intcode]]
 
@@ -18,7 +17,7 @@ Het is mij nogsteeds niet duidelijk hoe ik nu gecontroleerd door het doorlhof
 kan gaan en alles (of iig voldoende) bezocht heb dat ik een kortste pad
 berekening kan gaan doen.
 
-Ik heb nu een antwoord, kortste pad berekening is vrij direct te maken na zo
+Ik heb nu een antwoord, [[id:ccd23e17-bc3e-486c-8127-331517a7dc95][kortste pad berekening]] is vrij direct te maken na zo
 vaak aoc puzzels waarin het nodig is. Het verkrijgen van de indeling van het
 doolhof heb ik nu gedaan door de droid random er doorheen te sturen. En dan pas
 te stoppen als de oxygen machine gevonden is *en* de droid weer op het begin punt

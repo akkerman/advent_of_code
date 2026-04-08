@@ -2,7 +2,6 @@
 :ID:       feaca152-acc4-4416-8f61-bc92ca8e7869
 :END:
 #+title: 2018 Day 11: Chronal Charge
-#+filetags: :python:
 
 - tags :: [[id:858bfcb5-a724-475b-a2fa-c527c7c985d8][aoc2018]]
 
@@ -24,7 +23,7 @@ Elk vierkant dat ik wil berekenen duurt langer en langer. Vermoedelijk t/m groot
 
 ff de mega thread er bij nemen om te kijken of er iets te vinden is en ja direct:
 
-[[https://en.wikipedia.org/wiki/Summed-area_table][Summed-area table - Wikipedia]] dat maar eens bestuderen.
+[[id:1188469e-55c0-49eb-ab21-9859ad5d03db][Summed-area table]] dat maar eens bestuderen.
 Een Summed-area table is een data structure en een [[id:7c354c8c-330b-4d99-a259-19cb778c67af][algorithm]] voor het snel bepalen van
 
 In dit geval zou ik dan nog een andere representatie moeten maken, voor elk punt

@@ -2,7 +2,6 @@
 :ID:       dbcd751e-048a-49fe-a9c3-f54ee4d8743f
 :END:
 #+title: 2016 day 19: An Elephant Named Joseph.
-#+filetags: :python:
 
 - tags :: [[id:7fb73857-09f6-4a05-a470-aec9ac226993][aoc2016]]
 

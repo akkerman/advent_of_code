@@ -2,7 +2,6 @@
 :ID:       597e623d-385c-44ff-897b-272400766f7c
 :END:
 #+title: 2025 Day 3: Lobby
-#+filetags: :python:
 
 - tags :: [[id:9ca8d2df-3d97-4829-b2b8-db7e08b504ac][aoc2025]]
 

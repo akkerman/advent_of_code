@@ -2,7 +2,6 @@
 :ID:       51dc7f8d-858c-421e-b88d-0c68894e7c83
 :END:
 #+title: 2025 Day 7: Laboratories
-#+filetags: :python:
 
 - tags :: [[id:9ca8d2df-3d97-4829-b2b8-db7e08b504ac][aoc2025]]
 

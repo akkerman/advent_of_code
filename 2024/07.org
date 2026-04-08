@@ -2,7 +2,6 @@
 :ID:       3ec3eb29-5f53-4b5c-a1e9-21833bf38278
 :END:
 #+title: 2024 Day 7: Bridge Repair
-#+filetags: :python:
 - tags :: [[id:212a04da-2f2f-42a8-aac3-6cc62a805688][aoc2024]]
 
 * Part One

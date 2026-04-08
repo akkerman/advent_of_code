@@ -2,7 +2,6 @@
 :ID:       547ac2fd-713f-414a-b9f2-b7cbffa704ce
 :END:
 #+title: 2024 Day 6: Guard Gallivant
-#+filetags: :python:
 - tags :: [[id:212a04da-2f2f-42a8-aac3-6cc62a805688][aoc2024]] · [[id:d74b47b0-cd57-43c0-ae15-61e09c0d1955][Grid puzzle]] · [[id:28998a92-8554-4fb0-9bfa-ee6265ff6258][Scaling problem]]
 
 * Part One

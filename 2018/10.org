@@ -2,7 +2,6 @@
 :ID:       2bc468db-2dec-4cb8-bb57-a644dee34d0e
 :END:
 #+title: 2018 Day 10: The Stars Align
-#+filetags: :python:
 
 - tags :: [[id:858bfcb5-a724-475b-a2fa-c527c7c985d8][aoc2018]]
 

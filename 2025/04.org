@@ -2,7 +2,6 @@
 :ID:       df40fc7e-c3be-4da0-a9e1-c9eed3f0cb0c
 :END:
 #+title: 2025 Day 4: Printing Department
-#+filetags: :python:
 
 - tags :: [[id:9ca8d2df-3d97-4829-b2b8-db7e08b504ac][aoc2025]]
 

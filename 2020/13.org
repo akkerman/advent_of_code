@@ -15,9 +15,7 @@ minutes after departure  = ~bus - departure % bus~
 
 * Part Two
 
-No clue, went searching and found mention of the chniese remainder theorem.
-+ [[https://en.wikipedia.org/wiki/Chinese_remainder_theorem][Chinese remainder theorem - Wikipedia]]
-+ [[https://www.geeksforgeeks.org/introduction-to-chinese-remainder-theorem/][Introduction to Chinese Remainder Theorem - GeeksforGeeks]]
+No clue, went searching and found mention of the [[id:9b4d4946-bdb0-4216-b0d2-bb8a620685da][Chinese remainder theorem]].
 
 Although the algorithm was quickly implemented, or taken over from above links,
   I now need to translate the input to this theorem. What exactly here are the

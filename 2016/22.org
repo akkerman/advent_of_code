@@ -2,7 +2,6 @@
 :ID:       b43f57bc-83ae-4451-9efe-02af1e99b9b6
 :END:
 #+title: 2016 Day 22: Grid Computing
-#+filetags: :python:
 
 - tags :: [[id:7fb73857-09f6-4a05-a470-aec9ac226993][aoc2016]] · [[id:ccd23e17-bc3e-486c-8127-331517a7dc95][Breadth-first search]]
 * Part One

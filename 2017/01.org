@@ -2,7 +2,6 @@
 :ID:       eec2de7f-8fd0-4e83-90f3-2903bfa6b5ff
 :END:
 #+title: 2017 Day 1: Inverse Captcha
-#+filetags: :python:
 - tags :: [[id:a578bf44-af35-4e23-91f9-03cf7d768731][aoc2017]] · [[id:f933ce0a-e87c-4939-82ea-dd45f7866d23][CLI]]
 
 * Part One

@@ -24,7 +24,7 @@ CAVEAT: At first I did not get the correct answer because I forgot to put the ou
 
 I have to count all possible chains from the outlet to the device. In this case we do not actually need the device because the number of ways to connect the hightes adapter to the device is 1.
 
-I approached this as a depth first search in a graph.
+I approached this as a [[id:ea19be69-54e4-4d9d-a3bc-3b64c3b0dde1][depth first search]] in a graph.
 
 There are two cases
 
@@ -45,5 +45,5 @@ def dfs(adapter):
 
 This is yields the correct answer to the two example inputs but is terribly slow on the input.
 
-By caching the result for an input it is much much faster.
+By [[id:9ba8b4a5-8a58-46ca-9dc9-17473bde90aa][caching]] the result for an input it is much much faster.
 I solved this by coding my own cache logic but later on learned that python has a decorator [[https://docs.python.org/3/library/functools.html#functools.cache][functools.cache]] making it very easy to speed up calculations.

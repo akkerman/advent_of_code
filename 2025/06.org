@@ -2,7 +2,6 @@
 :ID:       a1c9c980-8552-4707-a597-cb0402bd1d95
 :END:
 #+title: 2025 Day 6: Trash Compactor
-#+filetags: :python:
 
 - tags :: [[id:9ca8d2df-3d97-4829-b2b8-db7e08b504ac][aoc2025]]
 

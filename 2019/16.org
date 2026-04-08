@@ -2,7 +2,6 @@
 :ID:       7f13a8eb-bb7a-49d9-bb85-c78aafaf4cc7
 :END:
 #+title: 2019 Day 16: Flawed Frequency Transmission
-#+filetags: :python:
 
 - tags :: [[id:e28a8549-79c6-4060-83a2-a6bcbe0bb09f][aoc2019]] · [[id:28998a92-8554-4fb0-9bfa-ee6265ff6258][Scaling problem]]
 

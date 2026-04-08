@@ -2,7 +2,6 @@
 :ID:       a23514c0-1123-48e1-94af-2eed61d38527
 :END:
 #+title: 2025 Day 9: Movie Theater
-#+filetags: :python:
 
 - tags :: [[id:9ca8d2df-3d97-4829-b2b8-db7e08b504ac][aoc2025]]
 

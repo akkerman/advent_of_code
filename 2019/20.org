@@ -2,7 +2,6 @@
 :ID:       6b9831de-37d4-480e-b3af-c6ed2b872775
 :END:
 #+title: 2019 Day 20: Donut Maze
-#+filetags: :python:
 - tags :: [[id:e28a8549-79c6-4060-83a2-a6bcbe0bb09f][aoc2019]] · [[id:40ac912d-4bcf-4a77-8445-b8c3c7f9413d][input parsing]]
 
 * Part One

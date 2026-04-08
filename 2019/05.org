@@ -2,7 +2,6 @@
 :ID:       50b58189-54eb-4ab2-8870-8c26e99b4d06
 :END:
 #+title: 2019 Day 5: Sunny with a Chance of Asteroids
-#+filetags: :python:
 - tags :: [[id:e28a8549-79c6-4060-83a2-a6bcbe0bb09f][aoc2019]] · [[id:8cd1ed8f-6f67-41a6-a8cd-577f8b959eac][intcode]]
 * Part One
 

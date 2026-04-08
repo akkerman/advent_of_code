@@ -2,7 +2,6 @@
 :ID:       93d42259-1ca8-4c40-aec3-de8039846b06
 :END:
 #+title: 2024 Day 25: Code Chronicle
-#+filetags: :python:
 - tags :: [[id:212a04da-2f2f-42a8-aac3-6cc62a805688][aoc2024]]
 
 * Part One

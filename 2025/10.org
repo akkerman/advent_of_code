@@ -2,7 +2,6 @@
 :ID:       a0763a81-25c8-4048-841f-1ae5a9f2b966 :END:
 :END:
 #+title: 2025 Day 10: Factory
-#+filetags: :python:
 
 - tags :: [[id:9ca8d2df-3d97-4829-b2b8-db7e08b504ac][aoc2025]]
 

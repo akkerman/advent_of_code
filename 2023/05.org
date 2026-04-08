@@ -17,4 +17,4 @@ berekening van elke seed range in een aparte thread gedaan. Totale tijd 3:30.
 
 * TODO Part Two Backwards
 
-Je kan ook vanaf de destination terug gaan rekenen...
+Je kan ook vanaf de destination terug gaan rekenen... of de seed-ranges efficient vooruit mappen via [[id:45523c3d-29b0-4bc5-810b-f4a02974dfaf][interval merging]].

@@ -2,7 +2,6 @@
 :ID:       425ee4e7-eaa3-43b1-9a86-40c25bd1a2c4
 :END:
 #+title: 2016 Day 2: Bathroom Security
-#+filetags: :python:
 - tags :: [[id:7fb73857-09f6-4a05-a470-aec9ac226993][aoc2016]]
 
 * Part One

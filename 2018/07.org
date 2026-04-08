@@ -2,7 +2,6 @@
 :ID:       9175b852-8fcb-4e62-b025-d0a8a493ec1d
 :END:
 #+title: 2018 Day 7: The Sum of Its Parts
-#+filetags: :python:
 
 - tags :: [[id:858bfcb5-a724-475b-a2fa-c527c7c985d8][aoc2018]]
 
@@ -10,7 +9,7 @@
 
 Allereerst parsen we de instructies in een soort dependency graph, een
 dictionary met voor elke node een lijst met andere nodes die eerst afgelopen
-moeten worden.
+moeten worden. Dit is in essentie een [[id:33b6488e-6b6b-4ee8-afd7-969c52505725][topological sort]].
 
 Vervolgens heb ik een recursieve zoek functie gemaakt.
 

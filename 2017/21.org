@@ -2,7 +2,6 @@
 :ID:       66918c3d-417f-4b38-844e-a1003daa7165
 :END:
 #+title: 2017 Day 21: Fractal Art
-#+filetags: :python:
 
 - tags :: [[id:a578bf44-af35-4e23-91f9-03cf7d768731][aoc2017]]
 

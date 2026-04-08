@@ -2,7 +2,6 @@
 :ID:       58bf4d35-f2a7-49e7-af0e-9b68e8c5cbc3
 :END:
 #+title: 2017 Day 16: Permutation Promenade
-#+filetags: :python:
 
 - tags :: [[id:a578bf44-af35-4e23-91f9-03cf7d768731][aoc2017]]
 

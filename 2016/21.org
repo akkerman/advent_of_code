@@ -2,7 +2,6 @@
 :ID:       1da91954-b05d-437a-be97-10ba22a08184
 :END:
 #+title: 2016 Day 21: Scrambled Letters and Hash
-#+filetags: :python:
 
 - tags :: [[id:7fb73857-09f6-4a05-a470-aec9ac226993][aoc2016]]
 

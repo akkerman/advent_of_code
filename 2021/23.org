@@ -2,7 +2,6 @@
 :ID:       fbfe39ea-9e91-4b70-b112-8bae84325ad5
 :END:
 #+title: 2021 Day 23: Amphipod
-#+filetags: :python:
 
 - tags :: [[id:5bdadd29-0f9f-42c5-9053-c80a4a324eff][aoc2021]]
 

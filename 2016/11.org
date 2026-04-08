@@ -3,7 +3,6 @@
 :END:
 #+title: 2016 Day 11: Radioisotope Thermoelectric Generators
 #+options: toc:nil num:nil
-#+filetags: :python:
 
 - tags :: [[id:7fb73857-09f6-4a05-a470-aec9ac226993][aoc2016]]
 

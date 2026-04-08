@@ -2,7 +2,6 @@
 :ID:       b7a3bb9c-40ff-4090-8d7a-62992ffd1c68
 :END:
 #+title: 2019 Day 21: Springdroid adventure
-#+filetags: :python:
 
 - tags :: [[id:e28a8549-79c6-4060-83a2-a6bcbe0bb09f][aoc2019]]
 

@@ -2,7 +2,6 @@
 :ID:       d737abc2-d97f-40c2-ad9c-e565fdb75b16
 :END:
 #+title: 2025 Day 11: Reactor
-#+filetags: :python:
 
 - tags :: [[id:9ca8d2df-3d97-4829-b2b8-db7e08b504ac][aoc2025]]
 

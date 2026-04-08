@@ -2,7 +2,6 @@
 :ID:       2b913c95-bc51-42c2-bddc-80d8cd6b2f46
 :END:
 #+title: 2017 Day 3: Spiral Memory
-#+filetags: :python:
 #+options: num:nil toc:nil
 
 - tags :: [[id:a578bf44-af35-4e23-91f9-03cf7d768731][aoc2017]]

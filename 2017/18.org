@@ -2,7 +2,6 @@
 :ID:       642fb353-951d-4d8d-94ae-32448cba20c1
 :END:
 #+title: 2017 Day 18: Duet
-#+filetags: :python:
 
 - tags :: [[id:a578bf44-af35-4e23-91f9-03cf7d768731][aoc2017]]
 

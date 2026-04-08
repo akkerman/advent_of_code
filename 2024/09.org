@@ -2,7 +2,6 @@
 :ID:       a7941919-51a5-4c1d-833a-bedf8241537e
 :END:
 #+title: 2024 Day 9: Disk Fragmenter
-#+filetags: :python:
 #+setupfile: ../../refs/theme-readtheorg.setup
 
 - tags :: [[id:212a04da-2f2f-42a8-aac3-6cc62a805688][aoc2024]]

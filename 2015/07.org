@@ -2,7 +2,6 @@
 :ID:       b6ff1641-487f-448a-825a-e6c2cf3ce14b
 :END:
 #+title: 2015 Day 7: Some Assembly Required
-#+filetags: :python:
 - tags :: [[id:3a7e770c-69c5-4264-9fc8-58523282afe7][aoc2015]]
 
 * Part One

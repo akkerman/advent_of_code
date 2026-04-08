@@ -3,7 +3,6 @@
 :ROAM_REFS: https://adventofcode.com/2015/day/23
 :END:
 #+title: 2015 Day 23: Opening the Turing Lock
-#+filetags: :python:
 - tags :: [[id:3a7e770c-69c5-4264-9fc8-58523282afe7][aoc2015]] · [[id:4a79991d-d2c3-437d-b284-2d5c47d1977e][Assembly Languge Puzzle]]
 
 * Part One

@@ -2,7 +2,6 @@
 :ID:       7e5fcc5e-2a9c-430e-bde0-8c5a66d75a43
 :END:
 #+title: 2019 Day 14: Space Stoichiometry
-#+filetags: :python:
 
 - tags :: [[id:e28a8549-79c6-4060-83a2-a6bcbe0bb09f][aoc2019]] · [[id:40ac912d-4bcf-4a77-8445-b8c3c7f9413d][input parsing]]
 
@@ -54,4 +53,4 @@ Es kijken bij hoeveel ik voor het eerst over 1 trillion ga.
 Als het doorlopen heel lang duurt evt een binary search toepassen.
 
 
-Ja duurt te lang -> binary search
+Ja duurt te lang -> [[id:049155c8-c942-422a-8ca7-88e6b339515e][binary search]]
