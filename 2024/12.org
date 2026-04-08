@@ -49,7 +49,7 @@ Ik kom nu met area 14 en perimiter 32. Dus die getallen kloppen wel maar de verm
 
 Idee nu
 - lus door alle plots
-- bepaal voor een plot de regio waar deze in valt (flood-fill)
+- bepaal voor een plot de regio waar deze in valt ([[id:aab4ce4f-8976-4b20-aaa4-8c1feb4c24d7][flood-fill]])
 - bepaal buren
 - bepaal fences obv regio en buren
 - gooi coords van de regio in een visited

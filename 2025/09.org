@@ -22,7 +22,7 @@ Floodfill om de zgn groene tegels te maken is *veel* te intensief vanwege de gro
 Met chatgpt een brainstorm sessie gedaan om te kijken hoe zoiets op te lossen valt, samenvatting:
 
 1. genereer de vierkanten obv twee punten uit de gegeven set
-2. kijk of de andere twee punten binnen de polygoon vallen middels [[https://en.wikipedia.org/w/index.php?title=Point_in_polygon&section=1#Ray_casting_algorithm][ray casting]]
+2. kijk of de andere twee punten binnen de polygoon vallen middels [[id:23354d64-7cb9-44c0-8c94-7f1806b2c2ae][ray casting]]
 3. kijk of geen van de 4 zijden een lijn in het polygoon snijden
 
 Na wat heen en weer gesteggel kwamen we op een algorithme. Het duurde even

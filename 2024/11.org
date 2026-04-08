@@ -48,6 +48,6 @@ def solve(stone, blinks): int
 
 Recursive functie is ook sloom.
 
-Hopelijk zit er veel herhaling in -> cache.
+Hopelijk zit er veel herhaling in -> [[id:9ba8b4a5-8a58-46ca-9dc9-17473bde90aa][cache]].
 
 Yep, done.

@@ -30,4 +30,4 @@ return len(set(path1) ^ set(path2)) - 2
 
 
 Er moet twee af want YOU en SAN moesten we niet tellen.
-Dat dakje is het [[id:c0bfe821-f953-4418-a74b-45a1bb91372e][symetric difference of a set]]
+Dat dakje is het [[id:23ad69d6-b8f9-4f02-ab24-c65e25715edb][symetric difference of a set]]

@@ -24,7 +24,7 @@ De invoer bekijkende valt op dat die ranges allemaal door elkaar staan. Het zou
 helpen om ze eerst te sorteren. Verder is het zo dat als ik ze eerst uniq maak
 er van de 190 nog 172 overblijven dus dat is ook handig om eerst even te doen.
 
-Daarna kunnen de ranges, op volgorde, metelkaar samengevoegd worden. Zodra je
+Daarna kunnen de ranges, op volgorde, metelkaar samengevoegd worden via [[id:45523c3d-29b0-4bc5-810b-f4a02974dfaf][interval merging]]. Zodra je
 niet meer kan samenvoegen, omdat er geen overlap is, kan voorgaande aantal
 bepaald worden en door.
 

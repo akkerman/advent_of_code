@@ -25,7 +25,7 @@ De variant hier is:
 - bepaalde nodes (beginnend met een t) moeten in de clique aanwezig
 - zoeken naar een gesorteerde clique
 
-De manier om het op te lossen is blijkbaar het "[[https://en.wikipedia.org/wiki/Bron%E2%80%93Kerbosch_algorithm][Bron-Kerbosch-algoritme]]" (weer nederlanders!)
+De manier om het op te lossen is blijkbaar het [[id:921cdcfe-1b80-4cff-9815-d73ac447bcb1][Bron-Kerbosch-algoritme]] (weer nederlanders!)
 
 
 Laten we deze eerst eens loslaten op de intput en kijken of we die

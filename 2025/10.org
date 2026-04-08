@@ -10,7 +10,7 @@
 
 Voor mij iets te ingewikkeld om dit met een regex te parsen...
 
-Vanuit elke state op elke knop drukken en in een (sorted) queue bijhouden wat
+[[id:ccd23e17-bc3e-486c-8127-331517a7dc95][BFS]]: vanuit elke state op elke knop drukken en in een (sorted) queue bijhouden wat
 het aantal keer drukken was en de state die dat op dat moment bereikt is.
 
 Goede antwoord voor het voorbeeld en duurt lang voor de input...
@@ -85,7 +85,7 @@ return determine_equations(machine)
 | (x2 x3 x4) | 4 |
 | (x0 x1 x3) | 7 |
 
-Ik heb een [[file:10-z3-tutorial.py][lesje z3-solver]] gedaan met chatgpt.
+Ik heb een [[file:10-z3-tutorial.py][lesje]] [[id:0d76659f-4b85-45fb-81c5-9b961f76de2e][z3-solver]] gedaan met chatgpt.
 
 
 #+begin_src python

@@ -15,7 +15,7 @@ Dit is wederom een [[id:d74b47b0-cd57-43c0-ae15-61e09c0d1955][grid achtige puzzl
 
 Idee is nu om elke keer een nieuwe rij met beams te maken. Ik stop de coords van
 die beams in een nieuwe set zodat ikzelf niet rekening hoef te houden met
-overlap.
+overlap. In de kern is dit een [[id:ccd23e17-bc3e-486c-8127-331517a7dc95][BFS]]: per laag alle buren verkennen.
 
 * Part Two
 
@@ -24,6 +24,7 @@ Eens kijken of het performed als ik het idd recursief aftrap bij elke split. ik
 hoef niet alle stralen afzonderlijk bij te houden want er is elke keer maar 1.
 
 Elke state zou wel meerdere keren kunnen voorkomen (alleen via een andere weg er gekomen).
+[[id:9ba8b4a5-8a58-46ca-9dc9-17473bde90aa][Memoization]] zou hier helpen, maar omdat de input klein is heb ik het niet nodig gehad.
 
 Functie was vrij klein en snel gemaakt maar ik krijg 239 voor de input...
 Vermoedelijk tel ik nu alle intermediate timelines en moet je alleen de uiteindelijke hebben?
