@@ -18,6 +18,9 @@ de edges) die gevormd wordt door de tiles met elkaar, op volgorde te verbinden.
 
 Floodfill om de zgn groene tegels te maken is *veel* te intensief vanwege de grote afstanden.
 
+#+CAPTION: De polygoon van de puzzelinvoer
+[[./09-polygon.png]]
+
 Met chatgpt een brainstorm sessie gedaan om te kijken hoe zoiets op te lossen valt, samenvatting:
 
 1. genereer de vierkanten obv twee punten uit de gegeven set

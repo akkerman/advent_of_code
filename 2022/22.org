@@ -1,0 +1,16 @@
+:PROPERTIES:
+:ID:       cea1f2a0-1089-4f64-97d1-a518c8d985e6
+:END:
+#+title: 2022 Day 22: Monkey Map
+#+filetags: :co-authored:
+
+- tags :: [[id:aec0815f-5cba-459c-8e9c-4fa09d87a446][aoc2022]]
+
+* Part Two
+
+Vouwschema van de kubus met de randen genummerd en per rand de omrekening van rij en kolom.
+
+#+CAPTION: Handgetekend vouwschema van de kubus
+[[./22-cube.jpg]]
+
+Code: [[file:22.js][22.js]]
