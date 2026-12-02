@@ -1,0 +1,28 @@
+:PROPERTIES:
+:ID:       1a51f67c-b264-4796-a835-2462ebe1a2ed
+:END:
+#+title: 2026 Day 2: Fulminating Farmland
+#+filetags: :python:
+
+- tags :: [[id:a8882e19-f2df-40a2-8811-38e76cde8efa][aoc2026]]
+
+* Part One
+
+Redelijk brute force opgelost door volledig door het programma en door de waypoint heen te stappen.
+
+* Part Two
+
+Eerst geprobeerd om de oplossing van 1 te gebruiken op alle permutaties van de input en daaruit het max te halen. Dat duurde veel te lang.
+
+Toen eerst een functie uit de vorige ~distance~ functie gehaald die de step van een waypoint direct berekend ipv door de string te stappen.
+
+Met die afstandsbepaling kan ik, op basis van de overgebleven mogelijkheden in het programma, elke afstand bepalen en de grootste er uit nemen.
+
+
+Het hele idee is dan.
+
+- begin bij 'r'
+- bepaal, opv de overgebleven unieke waypoints in het programma, de volgende stap die de meeste afstand op levert
+- reconstrueer een nieuw programma en verwijder het waypoint uit het orginele programma
+- herhaal totdat programma geen waypoints heeft
+- bepaal afstand van nieuwe programma

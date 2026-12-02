@@ -1,33 +1,46 @@
 """2026 Day 2: Fulminating Farmland"""
 import fileinput
-import heapq
-import re
-from collections import deque, defaultdict, Counter
-from functools import lru_cache
-from itertools import permutations
 
 waypoints: str = 'roygbv'
 num_waypoints: int = len(waypoints)
 
+def step_to_waypoint(start:str, end:str) -> int:
+    """Calculate the number of steps to get from start to end."""
+    start_idx: int = waypoints.index(start)
+    end_idx: int = waypoints.index(end)
+    if start_idx < end_idx:
+        return end_idx - start_idx
+    if start_idx > end_idx:
+        return num_waypoints - start_idx + end_idx
+    return num_waypoints
+
 def distance(program:str):
     """Calculate the distance of the program."""
-    location: int = 0
+    location: str = waypoints[0]
     steps: int = 0
     for i in program:
-        found = False
-        while not found:
-            location = (location + 1) % num_waypoints
-            steps += 1
-            if waypoints[location] == i:
-                found = True
+        steps += step_to_waypoint(location, i)
+        location = i
     return steps
+
+def furthest_waypoint(start:str, program:str) -> str:
+    """Calculate the furthest waypoint from the start given the program."""
+    return max((program), key=lambda x: step_to_waypoint(start, x))
+
 
 def longest_distance(program:str):
     """Calculate the longest distance of the program."""
-    pass
+    rewritten_program: list[str] = []
+    
+    end: str = 'r'
+    start: str = 'r'
+    while program:
+        start = end
+        end = furthest_waypoint(start, program)
+        rewritten_program.append(end)
+        program = program.replace(end, '', 1)
 
-
-
+    return distance(''.join(rewritten_program))
 
 def part_one(program:str):
     """Solution to part one."""
@@ -51,6 +64,13 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+def test_step_to_waypoint_gt():
+    assert(step_to_waypoint('o', 'b') == 3)
+def test_step_to_waypoint_lt():
+    assert(step_to_waypoint('b', 'o') == 3)
+def test_step_to_waypoint_eq():
+    assert(step_to_waypoint('b', 'b') == 6)
 
 
 def test_distance_11():
