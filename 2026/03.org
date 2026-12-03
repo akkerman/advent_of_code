@@ -65,3 +65,10 @@ algorithm:
 - check if coord at distance ~(-4, 2)~ from the top exists ~(0,2)~ (mirroring)
 - check if coord at distance ~(2, 4)~ from the left exists ~(2, 7)~ (bottom corner)
 
+* Refactor
+
+The solution to part two was adding the non-rotated squares from part one to the rotated squares.
+After finishing the assignment I realised that finding rotated squares can also
+be used to find non-rotated squares, by also searching for a point to the right
+of the top corner on the same row. A rotation can be detected by checking the
+distance vector. If the ~y~ distance is not zero it is not on the same level as the top point.
