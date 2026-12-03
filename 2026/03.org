@@ -1,0 +1,25 @@
+:PROPERTIES:
+:ID:       af3eaa23-51f7-41df-a30c-79b1256861a1
+:END:
+#+title: 2026 Day 3: Foggy Forest
+#+filetags: :python:
+
+- tags :: [[id:a8882e19-f2df-40a2-8811-38e76cde8efa][aoc2026]]
+
+* Part One
+
+Not all rectangles are squares!
+
+General [[id:7c354c8c-330b-4d99-a259-19cb778c67af][algorithm]]:
+- parse tree positions into coordinates
+- treat each coordinate as the top left corner of a rectangle
+- find a top right corner in the set of trees
+- find a bottom left in the set of trees
+- determine the bottom right corner from the others
+- make sure the bottom right corner is a valid tree postion
+- check the found rectangle is a square
+
+
+Caveat here was that I was counting rectangles wich is a lot more than squares.
+
+* Part Two
