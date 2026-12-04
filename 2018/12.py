@@ -49,21 +49,26 @@ def part_one(spread_notes: list[tuple[str, str]], initial_state: str):
 @perf_timer
 def part_two(spread_notes: list[tuple[str, str]], initial_state: str) -> int:
     """Solution to part two."""
-    plants: str = initial_state
-    seen: dict[int, int] = {}
-    for i in range(50000000000):
-        plants = generation2(plants, dict(spread_notes))
-        offset = (i + 1) * 2
-        total = sum(i - offset for i, pot in enumerate(plants) if pot == '#')
-        if total in seen:
-            cycle_length = i - seen[total]
-            remaining_cycles = (50000000000 - i - 1) // cycle_length
-            total += remaining_cycles * cycle_length
-            return total
-        seen[total] = i
+    target = 50_000_000_000
+    notes = dict(spread_notes)
 
+    plants = initial_state.strip('.')
+    first = len(initial_state) - len(initial_state.lstrip('.'))  # potnummer van plants[0]
 
-    assert False, "Shouldn't reach here"
+    for gen in range(1, target + 1):
+        raw = generation2(plants, notes)
+        # raw[0] is pot first - 2
+        new_first = first - 2 + len(raw) - len(raw.lstrip('.'))
+        new_plants = raw.strip('.')
+
+        if new_plants == plants:
+            shift = new_first - first
+            first = new_first + (target - gen) * shift
+            break
+
+        plants, first = new_plants, new_first
+
+    return sum(first + i for i, pot in enumerate(plants) if pot == '#')
 
 
 
