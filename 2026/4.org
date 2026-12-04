@@ -1,0 +1,12 @@
+:PROPERTIES:
+:ID:       1676929a-67c5-4a57-87be-0ff1059469fe
+:END:
+#+title: 2026 Day 4: Perilous Pier
+#+filetags: :python:
+
+- tags :: [[id:a8882e19-f2df-40a2-8811-38e76cde8efa][aoc2026]]
+
+* Part One
+
+
+* Part Two
