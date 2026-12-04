@@ -1,18 +1,9 @@
 """2026 Day 4: Perilous Pier"""
 import fileinput
-import heapq
-import re
-from collections import deque, defaultdict, Counter
-from functools import lru_cache
-from utils import perf_timer
-
-ordered_barcode = 'roygbv'
 
 def can_reproduce(barcode: str, instruction_length: int) -> bool:
     """Check if the barcode can be reproduced with the given instruction length."""
     groups: list[set[str]] = [set() for _ in range(instruction_length)]
-
-
     for i, c in enumerate(barcode):
         if c == '?':
             continue
@@ -37,7 +28,8 @@ def part_one(barcodes: list[str]):
 
 def part_two(barcodes: list[str]):
     """Solution to part two."""
-    return 'todo'
+    massive_barcode = ''.join(barcodes)
+    return min_instructions(massive_barcode)
 
 
 def main():
@@ -70,3 +62,6 @@ def test_min_instructions_l5():
     assert min_instructions('??b?????') == 1
 def test_min_instructions_l6():
     assert min_instructions('???') == 1
+
+def test_min_instructions_part2():
+    assert min_instructions('rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r') == 16

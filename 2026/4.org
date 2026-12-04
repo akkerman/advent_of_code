@@ -8,5 +8,18 @@
 
 * Part One
 
+mijn eerste idee was het schrijven van een soort patternmatcher of zoiets. Ik moet
+eerlijk bekennen dat ik het probleem niet zo echt begreep. Maar omdat men, zoals
+altijd, helemaal niet vraagt om de specifieke barcode te reproduceren dit idee
+los gelaten.
+
+Uit eindelijk een andere route gevonden en geconcludeerd dat de invariant die moet gelden is:
+
+Een instructie met lengte ~L~ is een geldig herhalend patroon als elke dezelfde positie ~i mod L~ van de barcode dezelfde letter bevat (~?~ negerend)
+
+Om dit goed uit te werken heb ik eerst alle voorbeelden in een test gepropt zodat ik iets zekerder was van de uitkomst.
+
 
 * Part Two
+
+Join input en geef aan zelfde functie
