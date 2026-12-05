@@ -18,38 +18,51 @@ def sequences(buttons: list[str], max_length: int = 3) -> Iterator[tuple[str, ..
         yield from product(buttons, repeat=length)
 
 
+def press_button(screen:int, button: str) -> int:
+    tmp: int = screen
+    if m := re_num.match(button):
+        tmp = tmp * 10 + int(m.groups()[0])
+    elif m := re_mul.match(button):
+        tmp *= int(m.groups()[0])
+    elif m := re_div.match(button):
+        tmp //= int(m.groups()[0])
+    elif m := re_repl.match(button):
+        a, b = m.groups()
+        tmp = int(str(tmp).replace(a, b))
+    elif m := re_oct.match(button):
+        tmp = int(f'{tmp:o}')
+    elif m := re_bksp.match(button):
+        tmp //= 10
+    else:
+        raise ValueError(f'Unknown button: {button}')
+    return tmp if tmp <= 9999 else screen
+
 def press_buttons(buttons: Iterable[str]) -> int:
     """Press a some buttons on the fancy microwave."""
     screen: int = 0
     for button in buttons:
-        if m := re_num.match(button):
-            screen = screen * 10 + int(m.groups()[0])
-        elif m := re_mul.match(button):
-            screen *= int(m.groups()[0])
-        elif m := re_div.match(button):
-            screen //= int(m.groups()[0])
-        elif m := re_repl.match(button):
-            a, b = m.groups()
-            screen = int(str(screen).replace(a, b))
-        elif m := re_oct.match(button):
-            screen = int(f'{screen:o}')
-        elif m := re_bksp.match(button):
-            screen //= 10
-        else:
-            raise ValueError(f'Unknown button: {button}')
-
+        screen = press_button(screen, button)
     return screen
-
-
 
 def part_one(buttons: list[str]):
     """Solution to part one."""
     return sum(set(press_buttons(seq) for seq in sequences(buttons, max_length=3)))
 
-
-def part_two(lines):
+def part_two(buttons: list[str]):
     """Solution to part two."""
-    return 'todo'
+    todo: list[int] = [0]
+    seen: set[int] = set()
+
+    while todo:
+        screen = todo.pop()
+        seen.add(screen)
+
+        for button in buttons:
+            new_screen = press_button(screen, button)
+            if new_screen not in seen:
+                todo.append(new_screen)
+
+    return sum(seen)
 
 
 def main():

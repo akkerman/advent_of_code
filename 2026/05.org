@@ -1,0 +1,23 @@
+:PROPERTIES:
+:ID:       80ce3379-c4ae-4d5e-b846-dd7fead9f0c7
+:END:
+#+title: 2026 Day 5: Rhythmic Factory
+#+filetags: :python:
+
+- tags :: [[id:a8882e19-f2df-40a2-8811-38e76cde8efa][aoc2026]]
+
+* Part One
+
+Leuk! Weer een puzzel met [[id:029670e1-abf3-41ad-b423-d67c39f0a00a][Een interpreter voor een mini-DSL]].
+
+Het is gauw uitgeschreven en, omdat het aantal keren drukken op knoppen beperkt is, snel opgelost.
+
+* Part Two
+
+Hier moet ik niet verder gaan met simuleren omdat het aantal knoppen theoretisch onbeperkt is.
+Dus practisch moet ik alle mogelijke uitkomsten van het programma bepalen.
+
+Dit kan door, voor elk scherm wat ik kan genereren, op elk van de knoppen te
+drukken en en, als ik een uitkomst tegenkom die al eerder is gezien, deze niet
+nogmaals te gebruiken om op knoppen te drukken dus [[id:ccd23e17-bc3e-486c-8127-331517a7dc95][Breadth-first search]]!
+
