@@ -1,0 +1,22 @@
+:PROPERTIES:
+:ID:       a50e235f-1e2f-4973-9f1b-50194a001a71
+:END:
+#+title: 2026 Day 6: Obscured Airfield
+#+filetags: :python:
+
+- tags :: [[id:a8882e19-f2df-40a2-8811-38e76cde8efa][aoc2026]]
+
+* Part One
+
+Mogelijk is 'het middelste punt' wel het punt met, gemiddeld, de kortste afstand tot elke andere node.
+Korste afstand kan ik bepalen. Kijken of bepalen van alle afstanden te doen is.
+
+Dit komt voor het voorbeeld vrij snel op het juiste antwoord maar de echte input duurt het nogal lang.
+
+Ik moet neigbours cachen en niet elke keer alles berekenen dus beter om een
+functie te hebben die berekend wat de totale afstand is van 1 punt naar alle ipv
+de standaard van/tot distance. Nu kan ik tussen resultaten ook bewaren en niet nog eens berekenen.
+
+
+
+* Part Two
