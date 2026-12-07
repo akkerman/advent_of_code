@@ -1,0 +1,24 @@
+:PROPERTIES:
+:ID:       858a739e-4289-47ab-b386-3ff8866399b7
+:END:
+#+title: 2026 Day 7: Lava Flows
+#+filetags: :python:
+
+- tags :: [[id:a8882e19-f2df-40a2-8811-38e76cde8efa][aoc2026]]
+
+* Part One
+
+[[id:029670e1-abf3-41ad-b423-d67c39f0a00a][Een interpreter voor een mini-DSL]]
+
+Houd een dictionary bij met gevonden [[id:c1c125ff-1986-4436-b41b-01d02f9aa325][coördinaten.]]
+
+Voor instructies zoals ~A is at 10606,13707~, voeg coördinaat toe aan de dictionary. Voor de anderen controleer of de genoemde referenties al in de dictionary staan en doe de bepaling anders bewaar de instructie voor later en doe een andere eerst.
+
+Zodra de schep in de dictionary staat zijn we klaar.
+
+* Part Two
+
+Als nu hetzelfde algoritme wordt gevolgd als in part one dan termineert het programma niet. Op de example input is dat logisch want daar is geen X.
+
+
+Wellicht X opzoeken en dan van daaruit construeren met een [[id:ea19be69-54e4-4d9d-a3bc-3b64c3b0dde1][depth-first search]]?
