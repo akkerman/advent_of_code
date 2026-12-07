@@ -22,3 +22,14 @@ Als nu hetzelfde algoritme wordt gevolgd als in part one dan termineert het prog
 
 
 Wellicht X opzoeken en dan van daaruit construeren met een [[id:ea19be69-54e4-4d9d-a3bc-3b64c3b0dde1][depth-first search]]?
+
+
+Een realisatie:
+
+als ik nu ~G is +0,-0 from H~ tegenkom dan ga ik zoeken naar H in een ~found~ dictionary en reken G uit maar dat uiteraard ook andersom.
+
+Hetzelfde geldt voor ~D is between E and B~ ik zoek dan E en B op en bepaal D. Maar je kan ook E of B bepalen als de andere twee beschikbaar zijn.
+
+
+Oplossing met Z3. AI me weer laten helpen om een vertaling/invulling te doen van Z3 constraints. Ik doe er nooit wat mee behalve tijdens AoC, ik volg het maar maak altijd fouten met invullen. zie bv [[id:a0763a81-25c8-4048-841f-1ae5a9f2b966 :END:][2025 Day 10: Factory.]]
+Blijkt dat een 'between' ergens een coordinaat met een niet-geheel getal opleverde dus faalde het stelsel eerst.
