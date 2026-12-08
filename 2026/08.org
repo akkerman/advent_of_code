@@ -1,0 +1,13 @@
+:PROPERTIES:
+:ID:       1ef815c7-f21c-41f1-8feb-8065235982f7
+:END:
+#+title: 2026 Day 8: Word Pass
+#+filetags: :python:
+
+- tags :: [[id:a8882e19-f2df-40a2-8811-38e76cde8efa][aoc2026]]
+
+* Part One
+
+Recht toe recht aan behalve dan al die off-by-one errors...
+
+* Part Two
