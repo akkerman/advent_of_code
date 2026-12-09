@@ -8,7 +8,6 @@ from utils import perf_timer
 
 Parameters = tuple[str, int, int]
 
-
 def part_one(parameters: Parameters):
     """Solution to part one."""
     seed, start, length = parameters
@@ -26,7 +25,7 @@ def part_one(parameters: Parameters):
 
 def part_two(parameters: Parameters):
     """Solution to part two."""
-    return 'todo'
+    return parameters
 
 
 def main():
@@ -35,8 +34,6 @@ def main():
     for line in fileinput.input():
         parts = line.strip().split(': ')
         lines.append(parts[1])
-
-    # first: str = next(fileinput.input()).strip()
 
     parameters: Parameters = (lines[0], int(lines[1]), int(lines[2]))
 

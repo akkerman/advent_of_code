@@ -8,6 +8,23 @@
 
 * Part One
 
-Recht toe recht aan behalve dan al die off-by-one errors...
+Recht toe recht aan behalve dan al die off-by-one errors.
 
 * Part Two
+
+And another [[id:28998a92-8554-4fb0-9bfa-ee6265ff6258][Scaling problem]]
+
+Omdat de lengte de hele tijd optelt. Kan ik die uitdrukken in het aantal te nemen stappen.
+
+~len(seed) + n(n+1)/~ [[https://en.wikipedia.org/wiki/1_%2B_2_%2B_3_%2B_4_%2B_%E2%8B%AF][1 + 2 + 3 + 4 + ⋯ - Wikipedia]] 
+
+Dus als ik de som al weet (60 in het voorbeeld en 100000000000000 meer in deel twee)
+
+#+begin_src 
+
+S = n(n+1)/2
+n² + n = 2S
+n² + n − 2S = 0
+n = (−1 + √(1 + 8S)) / 2
+
+#+end_src
