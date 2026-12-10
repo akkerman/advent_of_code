@@ -1,0 +1,36 @@
+:PROPERTIES:
+:ID:       86697cea-4a19-4f2a-9236-66fe49971d4d
+:END:
+#+title: 2026 Day 10: Icy Expanse
+#+filetags: :python:
+
+- tags :: [[id:a8882e19-f2df-40a2-8811-38e76cde8efa][aoc2026]]
+
+* Part One
+
+Het lijkt erop dat ik meerdere doolhoven moet oplossen, elke region apart. Ik kan dus een solver maken voor 1 doolhof.
+
+Eerste idee is om kortste pad berekeningen te doen van elke robot naar elke shelter. Maar dat is vermoedelijk niet genoeg voor de echte input. 
+
+Voorbeeld
+|    | S1 | S2 | S3 |
+| R1 |  2 |  4 |  6 |
+| R2 |  2 |  5 |  7 |
+| R3 |  2 |  6 |  5 |
+
+Het minimum voor elke robot is dezelfde shelter!
+
+Dit doet me denken aan het queens problem alleen diagonaal is hier niet een ding (dus wellicht torens?). Ik moet dus, in de matrix hierboven, uit elke rij en kolom 1 keuze maken; het minimale totaal van de gekozen getallen is het antwoord.
+
+Ik kan permutaties maken de indices en ze, zo doende, allemaal proberen en het minimum bepalen.
+
+Dit werkt! alleen heeft 1 van mijn mazes in de echte input 12 robot en 12 shelters. elke robot kan precies in 1 shelter de rest is onbereikbaar.
+Mijn programma genereert nu dus ~12!~ permutaties terwijl er maar 1 triviale oplossing is. Super inefficient.
+
+Ik kan dit beter als een zoek probleem gaan oplossen.
+- neem een robot en bepaal welke shelters voor hem bereikbaar zijn, kies er 1
+- neem de volgende robot en bepaal welke shelters bereikbaar zijn en nog geen robot in zit
+
+
+
+* Part Two
