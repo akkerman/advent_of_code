@@ -10,6 +10,8 @@
 
 space-warping technology referentie naar  [[id:6b9831de-37d4-480e-b3af-c6ed2b872775][2019 Day 20: Donut Maze]]
 
+** Overwegingen
+
 Herhaling na herhaling. Vaak schrijf ik een grid als een ~set[tuple[int,int]]~
 maar met een grid van de genoemde grootte zal het meerdere keren mijn
 beschikbare geheugen vragen.
@@ -40,15 +42,39 @@ overgangen of is het aantal overgangen, voor een specieke grotte van een grid,
 altijd af te leiden?  Een 5x5 grid vier overgangen via horizontaal of vertiaal,
 via de diagonaal 8 overgangen. Is dat het min/max? Is het relevant?
 
-Dit lijkt me een gewogen [[id:d635f8a9-8327-414a-9a77-61499af29485][graaf]] die bij elke recursie zorgt voor een uitbreiding
+Dit lijkt me een gewogen [[id:d635f8a9-8327-414a-9a77-61499af29485][graaf]] die bij elke expansie zorgt voor een uitbreiding
 van het aantal punten/knopen en het verzwaren van de zijden/lijnen.
 
-|         grootte | aantal knopen | routes (directed) |         zijden |
-|-----------------+---------------+-------------------+----------------|
-|             1x1 | 4             | 4x3     =     12  |              6 |
-|             5x5 | 4 x 5   =  20 | 20x19   =    380  |            190 |
-|           25x25 | 4 x 25  = 100 | 100x99  =   9900  |           4450 |
-|             ... |               |                   |                |
-| 9765625x9765625 | 4 x 9765625   | 9765625x9765624   | 47683710937500 |
+|  n |       z |        k |           routes |          zijden |
+|----+---------+----------+------------------+-----------------|
+| -1 |       1 |        4 |               12 |               6 |
+|  0 |       5 |       20 |              380 |             190 |
+|  1 |      25 |      100 |             9900 |            4950 |
+|  2 |     125 |      500 |           249500 |          124750 |
+|  3 |     625 |     2500 |          6247500 |         3123750 |
+|  4 |    3125 |    12500 |        156237500 |        78118750 |
+|  5 |   15625 |    62500 |       3906187500 |      1953093750 |
+|  6 |   78125 |   312500 |      97655937500 |     48827968750 |
+|  7 |  390625 |  1562500 |    2441404687500 |   1220702343750 |
+|  8 | 1953125 |  7812500 |   61035148437500 |  30517574218750 |
+
+- n :: expansie
+- z :: zijde in kamers (grid is z*z), z = 5^(n+1)
+- k :: buitenknopen, k = 4z
+- routes :: directed, k(k-1)
+- zijden :: k(k-1)/2
+
+** Bevindingen
+
+Na het maken van een vertaal slag van mundane kamer naar een gewogen graph zie ik dat ~Room "9"~ geen enkel geldig pad heeft dus moet ik, bij schalen, wel degelijk iets van rekeninghouden met blokkades. 
+
+Alle punten in de graaf heten nu T,R,B,L (top, right, bottom, left). 
+Het uitbreiden zal moeten gaan door ze naast elkaar te leggen en dan krijg de overgang een stap extra. Voorbeeld met room T in een 2x2 grid:
+
+#+CAPTION: 2x2 Grid of Graphs
+#+ATTR_HTML: :width 400px
+#+ATTR_ORG: :width 400px
+[[./12.org_scrot-20261213084552.png]]
+
 
 * Part Two

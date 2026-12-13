@@ -7,7 +7,7 @@ from functools import lru_cache
 from utils import perf_timer
 
 Coord = tuple[int, int]
-Graph = dict[Coord, dict[Coord, int]]
+Graph = dict[str, dict[str, int]]
 
 def list_to_grid(lines: list[str]) -> set[Coord]:
     """Convert a list of strings to a grid of coordinates."""
@@ -46,7 +46,16 @@ def grid_to_weighted_graph(grid: set[Coord]) -> Graph:
     max_x = max(x for x, _ in grid)
     max_y = max(y for _, y in grid)
 
-    vertices = [(x, y) for x,y in grid if x in [0, max_x] or y in [0, max_y]]
+    mid_y = max_y // 2
+    mid_x = max_x // 2
+
+    vertices: dict[str, Coord] = {
+            'T': (mid_x, 0),
+            'R': (max_x, mid_y),
+            'B': (mid_x, max_y),
+            'L': (0, mid_y),
+            }
+
 
     print(f'Vertices: {vertices}')
     print(f'Grid: {grid}')
@@ -55,10 +64,12 @@ def grid_to_weighted_graph(grid: set[Coord]) -> Graph:
 
     calculated: set[tuple[Coord, Coord]] = set()
 
-    for start in vertices:
-        if start not in graph:
-            graph[start] = {}
-        for end in vertices:
+    for start_name in vertices:
+        if start_name not in graph:
+            graph[start_name] = {}
+        start = vertices[start_name]
+        for end_name in vertices:
+            end = vertices[end_name]
             if start == end:
                 continue
             if (start, end) in calculated or (end, start) in calculated:
@@ -68,8 +79,8 @@ def grid_to_weighted_graph(grid: set[Coord]) -> Graph:
             if path_length == -1:
                 continue
 
-            graph[start][end] = path_length
-            graph[end][start] = path_length
+            graph[start_name][end_name] = path_length
+            graph[end_name][start_name] = path_length
             calculated.add((start, end))
 
     return graph
