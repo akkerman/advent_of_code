@@ -1,0 +1,54 @@
+:PROPERTIES:
+:ID:       998178ca-4544-4689-80be-698f81ccfc89
+:END:
+#+title: 2026 Day 12: Unfathomable Workshop
+#+filetags: :python:
+
+- tags :: [[id:a8882e19-f2df-40a2-8811-38e76cde8efa][aoc2026]]
+
+* Part One
+
+space-warping technology referentie naar  [[id:6b9831de-37d4-480e-b3af-c6ed2b872775][2019 Day 20: Donut Maze]]
+
+Herhaling na herhaling. Vaak schrijf ik een grid als een ~set[tuple[int,int]]~
+maar met een grid van de genoemde grootte zal het meerdere keren mijn
+beschikbare geheugen vragen.
+
+Het blijkt dat die kamers helemaal niet op zichzelf staan, de recursieve modus
+verwijzen naar de letters van de andere kamers. Deze plattegrond is dus een
+soort short-hand notation van een grotere.
+
+Ik heb een manier nodig om door die paden te lopen zonder de hele grid te willen
+construeren. Mijn vermoeden is echter dat het niet gewoon maar schaalt. Dus stel
+ik heb een deel van de grid en daar het antwoord van dan kan ik niet gewoon maar
+een vermenigvuldigingsfactor op die afstanden leggen en klaar. Het plaatsen van
+meerdere naast en onder elkaar zorgt wellicht voor een alternatief pad wat korter
+is.
+
+Realisatie na het bekijken van de input. Er is, aan elke kant van een kamer maar
+1 in/uitgang en die zit altijd precies in het midden! Dus ik hoef niet rekening
+te houden met evt blokkades na schalen.
+
+Ik zou nu van elke mundane representatie alle paden kunnen afgaan en de afstand
+per in/uitgang berekenen.
+
+Zodra ik meerdere mundane aan elkaar zet, bv 5x5, dan kan ik die afstanden
+gebruiken om te bepalen wat de afstanden zijn van het grotere grid.
+
+Elke overgang is wel 1 extra stap. Moet ik rekening houden met het meerdere
+overgangen of is het aantal overgangen, voor een specieke grotte van een grid,
+altijd af te leiden?  Een 5x5 grid vier overgangen via horizontaal of vertiaal,
+via de diagonaal 8 overgangen. Is dat het min/max? Is het relevant?
+
+Dit lijkt me een gewogen [[id:d635f8a9-8327-414a-9a77-61499af29485][graaf]] die bij elke recursie zorgt voor een uitbreiding
+van het aantal punten/knopen en het verzwaren van de zijden/lijnen.
+
+|         grootte | aantal knopen | routes (directed) |         zijden |
+|-----------------+---------------+-------------------+----------------|
+|             1x1 | 4             | 4x3     =     12  |              6 |
+|             5x5 | 4 x 5   =  20 | 20x19   =    380  |            190 |
+|           25x25 | 4 x 25  = 100 | 100x99  =   9900  |           4450 |
+|             ... |               |                   |                |
+| 9765625x9765625 | 4 x 9765625   | 9765625x9765624   | 47683710937500 |
+
+* Part Two
