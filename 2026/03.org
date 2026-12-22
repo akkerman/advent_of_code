@@ -27,6 +27,7 @@ The caveat here was that I was counting rectangles which is a lot more than squa
 
 Apparently a rotated square is not in any number of degrees. Not a multiple of 90.
 
+
 Took some time to find the medium square of the example, it is the diamond in the middle!
 
 #+begin_src 
@@ -72,3 +73,7 @@ After finishing the assignment I realised that finding rotated squares can also
 be used to find non-rotated squares, by also searching for a point to the right
 of the top corner on the same row. A rotation can be detected by checking the
 distance vector. If the ~y~ distance is not zero it is not on the same level as the top point.
+
+* Refactor to complex numbers
+
+Wilde ik altijd al een keer doen: [[id:e6a51b49-977a-476e-b5ce-6d4995928115][use complex numbers for coordinates]]
