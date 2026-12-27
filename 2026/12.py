@@ -18,24 +18,22 @@ def list_to_grid(lines: list[str]) -> set[Coord]:
                 grid.add((x, y))
     return grid
 
-def shortest_path(grid: set[Coord], start: Coord, end: Coord) -> int:
+def shortest_path(graph: Graph, start: str, end: str) -> int:
     """Find the shortest path from start to end in a weighted graph."""
-    queue: deque[tuple[int, Coord]] = deque([(0, start)])
-    visited: set[Coord] = set()
+    queue: list[tuple[int, str]] = [(0, start)]
+    visited: set[str] = set()
 
     while queue:
-        distance, current = queue.popleft()
+        distance, current = heapq.heappop(queue)
         if current == end:
             return distance
         if current in visited:
             continue
         visited.add(current)
 
-        x, y = current
-        for dx, dy in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
-            neighbor = (x + dx, y + dy)
-            if neighbor in grid and neighbor not in visited:
-                queue.append((distance + 1, neighbor))
+        for neighbor, weight in graph[current].items():
+            if neighbor not in visited:
+                heapq.heappush(queue, (distance + weight, neighbor))
 
     return -1  # Return -1 if no path is found
 
@@ -43,6 +41,29 @@ def shortest_path(grid: set[Coord], start: Coord, end: Coord) -> int:
 
 def grid_to_weighted_graph(grid: set[Coord]) -> Graph:
     """Convert a grid of coordinates to a weighted graph."""
+
+    def shortest_path(start: Coord, end: Coord) -> int:
+        """Find the shortest path from start to end in a weighted graph."""
+        queue: deque[tuple[int, Coord]] = deque([(0, start)])
+        visited: set[Coord] = set()
+
+        while queue:
+            distance, current = queue.popleft()
+            if current == end:
+                return distance
+            if current in visited:
+                continue
+            visited.add(current)
+
+            x, y = current
+            for dx, dy in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
+                neighbor = (x + dx, y + dy)
+                if neighbor in grid and neighbor not in visited:
+                    queue.append((distance + 1, neighbor))
+
+        return -1  # Return -1 if no path is found
+
+
     max_x = max(x for x, _ in grid)
     max_y = max(y for _, y in grid)
 
@@ -57,8 +78,8 @@ def grid_to_weighted_graph(grid: set[Coord]) -> Graph:
             }
 
 
-    print(f'Vertices: {vertices}')
-    print(f'Grid: {grid}')
+    # print(f'Vertices: {vertices}')
+    # print(f'Grid: {grid}')
 
     graph: Graph = defaultdict(defaultdict)
 
@@ -75,7 +96,7 @@ def grid_to_weighted_graph(grid: set[Coord]) -> Graph:
             if (start, end) in calculated or (end, start) in calculated:
                 continue
 
-            path_length = shortest_path(grid, start, end)
+            path_length = shortest_path(start, end)
             if path_length == -1:
                 continue
 
@@ -89,32 +110,109 @@ def grid_to_weighted_graph(grid: set[Coord]) -> Graph:
 class Room:
     """A room in the workshop."""
 
-    def __init__(self, name: str):
+    def __init__(self, name: str, mundane: list[str], recursive: list[str], graph: Graph|None = None):
         self.name = name
-        self.recursive: list[str] = []
-        self.mundane: list[str] = []
+        self.recursive = recursive
+        self.mundane = mundane
+        if graph is not None:
+            self.graph = graph
+        else:
+            self.graph = grid_to_weighted_graph(list_to_grid(mundane))
 
     def __repr__(self):
         return f'Room "{self.name}"'
 
+    def expand(self, rooms: dict[str, 'Room']):
+        """Expand the room into a larger grid."""
+
+        expanded: Graph = defaultdict(defaultdict)
+
+        for y, line in enumerate(self.recursive):
+            for x, name in enumerate(line):
+                if name not in rooms:
+                    raise ValueError(f'Room "{name}" not found in rooms')
+                for start_name, neighbours in rooms[name].graph.items():
+                    new_start = f'{start_name}_{x}_{y}'
+                    expanded[new_start] = {f'{end_name}_{x}_{y}': weight for end_name, weight in neighbours.items()}
+                    if start_name == 'T' and f'B_{x}_{y-1}' in expanded:
+                        expanded[new_start][f'B_{x}_{y-1}'] = 1
+                        expanded[f'B_{x}_{y-1}'][new_start] = 1
+                    elif start_name == 'L' and f'R_{x-1}_{y}' in expanded:
+                        expanded[new_start][f'R_{x-1}_{y}'] = 1
+                        expanded[f'R_{x-1}_{y}'][new_start] = 1
 
 
+        graph: Graph = defaultdict(defaultdict)
 
-def part_one(rooms: list[Room]):
-    """Solution to part one."""
-    for room in rooms:
-        print("\nProcessing room:", room.name)
-        grid = list_to_grid(room.mundane)
-        graph = grid_to_weighted_graph(grid)
+        n = len(self.recursive)
 
-        for start, neighbours in graph.items():
-            if not neighbours:
-                print(f'No paths from {start}')
+        mid = n // 2
+
+        def middle(name: str) -> bool:
+            """Is this one of the four middle entrances of the expanded room?"""
+            side, x, y = name.split('_')
+            x, y = int(x), int(y)
+            return ((side == 'T' and (x, y) == (mid, 0))
+                    or (side == 'B' and (x, y) == (mid, n - 1))
+                    or (side == 'L' and (x, y) == (0, mid))
+                    or (side == 'R' and (x, y) == (n - 1, mid)))
+
+        for start, end in [(s,e) for s in expanded for e in expanded if s != e]:
+            if not (middle(start) and middle(end)):
                 continue
-            for end, weight in neighbours.items():
-                print(f'path from {start} to {end} has length {weight}')
+            s = start.split('_')[0]
+            e = end.split('_')[0]
+            if s not in graph:
+                graph[s] = {}
+            if e not in graph:
+                graph[e] = {}
+            weight = shortest_path(expanded, start, end)
+            if weight > 0:
+                graph[s][e] = weight
+                graph[e][s] = weight
 
-    return 'todo'
+
+        return Room(self.name, self.mundane, self.recursive, graph)
+
+
+
+def print_outer_paths(room: Room, rooms: dict[str, Room]):
+    """Expand a room and print the paths between its outer vertices."""
+    graph = room.expand(rooms).graph
+    n = str(len(room.recursive)-1)
+    def rand(name:str) -> bool:
+        x,y= None, None
+        if '_' in name:
+            name, x, y = name.split('_')
+
+        if name == 'T' and (y == '0' or y is None):
+            return True
+        if name == 'B' and (y == n or y is None):
+            return True
+        if name == 'L' and (x == '0' or x is None):
+            return True
+        if name == 'R' and (x == n or x is None):
+            return True
+
+        return False
+
+    for start, neighbours in graph.items():
+        for end, weight in neighbours.items():
+            if rand(start) and rand(end):
+                print(f'{start} -> {end}: {weight}')
+
+
+def part_one(rooms: dict[str, Room]):
+    """Solution to part one."""
+     
+    for _ in range(0, 8):
+        new_rooms: dict[str, Room] = {}
+        for name, room in rooms.items():
+            new_rooms[name] = room.expand(rooms)
+        rooms = new_rooms
+
+    # for the last expansion only T is needed
+    return rooms['T'].expand(rooms).graph['L']['R']
 
 
 def part_two(lines):
@@ -124,42 +222,33 @@ def part_two(lines):
 
 def main():
     """Parse input file, pass to puzzle solvers."""
-    room: Room|None = None
-    rooms: list[Room] = []
+    rooms: dict[str, Room] = {}
+
+    name: str = ''
+    mundane: list[str] = []
+    recursive: list[str] = []
+
     for line in fileinput.input():
         line = line.strip()
         if not line:
             continue
 
         if 'Room' in line:
-            if room is not None:
-                rooms.append(room)
-            room = Room(line.split('"')[1])
+            if name != '':
+                rooms[name] = Room(name, mundane, recursive)
+            name = line.split('"')[1]
+            mundane = []
+            recursive = []
             continue
 
-        assert room is not None, f'Line "{line}" is not in a room'
 
         if '#' in line:
-            room.mundane.append(line)
+            mundane.append(line)
         else:
-            room.recursive.append(line)
+            recursive.append(line)
 
 
-
-    if room is not None:
-        rooms.append(room)
-
-
-    # for r in rooms:
-    #     print(r)
-    #     print()
-    #     for line in r.recursive:
-    #         print(line)
-    #     print()
-    #     for line in r.mundane:
-    #         print(line)
-    #     print()
-
+    rooms[name] = Room(name, mundane, recursive)
 
     print('part_one', part_one(rooms))
 

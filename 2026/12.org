@@ -2,7 +2,7 @@
 :ID:       998178ca-4544-4689-80be-698f81ccfc89
 :END:
 #+title: 2026 Day 12: Unfathomable Workshop
-#+filetags: :python:
+#+filetags: :python:co-authored:
 
 - tags :: [[id:a8882e19-f2df-40a2-8811-38e76cde8efa][aoc2026]]
 
@@ -75,6 +75,55 @@ Het uitbreiden zal moeten gaan door ze naast elkaar te leggen en dan krijg de ov
 #+ATTR_HTML: :width 400px
 #+ATTR_ORG: :width 400px
 [[./12.org_scrot-20261213084552.png]]
+
+*** Overgangen zijn tweerichtingsverkeer
+
+Bij het uitbreiden voegde mijn code de overgang tussen twee buurkamers maar in één
+richting toe, vanuit de kamer die als tweede werd verwerkt. Daardoor kon ik wel
+van rechts naar links, maar niet van links naar rechts. Elke overgang (+1 stap)
+moet in beide richtingen in de graaf. Daarna geeft Room T na één recursie precies
+één route van links naar rechts van 40 stappen, zoals het voorbeeld zegt.
+
+*** Het aantal in/uitgangen groeit mee
+
+Een mundane kamer heeft per kant één ingang, maar een uitgebreide kamer is een
+blok van 5x5 en heeft per kant 5 ingangen. Het aantal buitenknopen is dus
+~k = 20 * 5^n~ (zie de tabel) en niet steeds 4. Een 4x4-afstandsmatrix per niveau
+is daarom niet genoeg, en een volledige matrix is bij expansie 8 (k = 7,8 miljoen)
+niet te bewaren.
+
+*** Onbereikbaar is geen zijde
+
+Een niet-bestaand pad (zoals bij Room "9") laat ik weg uit de graaf in plaats van
+er een waarde zoals ~inf~ of ~-1~ voor te verzinnen. Bij het opvragen gebruik ik
+~.get()~ en behandel ~None~ bewust als onbereikbaar.
+
+*** Hypothese: de route loopt via de middelste kamers
+
+In het voorbeeld én in de eerste expansie van de echte input begint en eindigt de
+kortste route van de middelste ingang links naar de middelste ingang rechts in de
+middelste deelkamer aan de rand, en loopt ertussen door de middelste rij. Dit
+doorrekenen voor alle kamers van de echte input duurt lang, omdat ik van alle
+paren randknopen de afstand bepaal.
+
+Als dit voor elk niveau geldt, hoef ik per kamer alleen de afstanden tussen de vier
+middelste ingangen te bewaren. Dan volgt de volgende expansie uit een recurrentie,
+bijvoorbeeld voor links naar rechts: de som van de vijf middelste deelkamers plus 4
+overgangen.
+
+Het uitrekenen van alle paden in de echte input duurt lang zelfs alleen op het eerste nivo.
+De uitslag is echter wel dat zowel in het voorbeeld als in de echte input er
+maar enkele paden uit komen die de zijkanten verbinden en dat is precies midden
+in de uitgebreide kamer. In de echte input heb ik er 36 en het duurt al heel lang om er 10 te bepalen...
+
+** Nog te doen
+
+- Alleen de vier middelste knopen als begin- en eindpunt nemen, met één Dijkstra
+  per bron in plaats van een zoektocht per paar.
+- De hypothese controleren op niveau 2 (voor een paar kamers volledig met Dijkstra)
+  en vergelijken met wat de recurrentie voorspelt.
+- Uitzoeken welke afstand deel twee precies vraagt.
+
 
 
 * Part Two
