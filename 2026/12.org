@@ -107,23 +107,29 @@ doorrekenen voor alle kamers van de echte input duurt lang, omdat ik van alle
 paren randknopen de afstand bepaal.
 
 Als dit voor elk niveau geldt, hoef ik per kamer alleen de afstanden tussen de vier
-middelste ingangen te bewaren. Dan volgt de volgende expansie uit een recurrentie,
-bijvoorbeeld voor links naar rechts: de som van de vijf middelste deelkamers plus 4
-overgangen.
+middelste ingangen te bewaren.
 
 Het uitrekenen van alle paden in de echte input duurt lang zelfs alleen op het eerste nivo.
 De uitslag is echter wel dat zowel in het voorbeeld als in de echte input er
 maar enkele paden uit komen die de zijkanten verbinden en dat is precies midden
 in de uitgebreide kamer. In de echte input heb ik er 36 en het duurt al heel lang om er 10 te bepalen...
 
-** Nog te doen
+** Uitwerking
 
-- Alleen de vier middelste knopen als begin- en eindpunt nemen, met één Dijkstra
-  per bron in plaats van een zoektocht per paar.
-- De hypothese controleren op niveau 2 (voor een paar kamers volledig met Dijkstra)
-  en vergelijken met wat de recurrentie voorspelt.
-- Uitzoeken welke afstand deel twee precies vraagt.
+- *Deployment en expansies:* de puzzel noemt de eerste stap (van mundane kamer naar
+  5x5) een /recursive deployment/ en daarna volgen 8 /expansions/. In de code zijn
+  dat 1 + 8 = 9 keer ~expand~. In de tabel is de deployment ~n = 0~ en de laatste
+  expansie ~n = 8~.
+- *Elke uitgebreide kamer krijgt weer een graaf met T, R, B en L.* Daardoor is een
+  uitgebreide kamer te gebruiken als bouwsteen voor het volgende niveau, precies
+  zoals een mundane kamer. ~expand~ geeft daarom een nieuwe ~Room~ terug, en alle
+  kamers worden per niveau tegelijk uitgebreid op basis van het vorige niveau.
+- *Alleen de vier middelste knopen als begin en eind.* Per kamer en niveau draai ik
+  vier keer Dijkstra vanaf een middelste knoop (~distances~) in plaats van een
+  zoektocht per paar van alle randknopen. Dat scheelt van ruim 10 seconden naar
+  minder dan een seconde voor de echte input.
+- Onbereikbare paren blijven weg uit de graaf, dus een kamer als ~9~ hoeft geen
+  uitzondering te krijgen.
 
-
-
-* Part Two
+De antwoorden voor het voorbeeld en de echte input zijn correct. Een recurrentie
+zoals ~d(n) = 5 * d(n-1) + 4~ was dus niet nodig.

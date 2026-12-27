@@ -1,10 +1,7 @@
 """2026 Day 12: Unfathomable Workshop"""
 import fileinput
 import heapq
-import re
-from collections import deque, defaultdict, Counter
-from functools import lru_cache
-from utils import perf_timer
+from collections import deque, defaultdict
 
 Coord = tuple[int, int]
 Graph = dict[str, dict[str, int]]
@@ -18,25 +15,19 @@ def list_to_grid(lines: list[str]) -> set[Coord]:
                 grid.add((x, y))
     return grid
 
-def shortest_path(graph: Graph, start: str, end: str) -> int:
-    """Find the shortest path from start to end in a weighted graph."""
+def distances(graph: Graph, start: str) -> dict[str, int]:
+    """Shortest distance from start to every reachable node."""
+    dist: dict[str, int] = {}
     queue: list[tuple[int, str]] = [(0, start)]
-    visited: set[str] = set()
-
     while queue:
-        distance, current = heapq.heappop(queue)
-        if current == end:
-            return distance
-        if current in visited:
+        d, current = heapq.heappop(queue)
+        if current in dist:
             continue
-        visited.add(current)
-
+        dist[current] = d
         for neighbor, weight in graph[current].items():
-            if neighbor not in visited:
-                heapq.heappush(queue, (distance + weight, neighbor))
-
-    return -1  # Return -1 if no path is found
-
+            if neighbor not in dist:
+                heapq.heappush(queue, (d + weight, neighbor))
+    return dist
 
 
 def grid_to_weighted_graph(grid: set[Coord]) -> Graph:
@@ -61,7 +52,7 @@ def grid_to_weighted_graph(grid: set[Coord]) -> Graph:
                 if neighbor in grid and neighbor not in visited:
                     queue.append((distance + 1, neighbor))
 
-        return -1  # Return -1 if no path is found
+        return -1  # no path is found
 
 
     max_x = max(x for x, _ in grid)
@@ -76,10 +67,6 @@ def grid_to_weighted_graph(grid: set[Coord]) -> Graph:
             'B': (mid_x, max_y),
             'L': (0, mid_y),
             }
-
-
-    # print(f'Vertices: {vertices}')
-    # print(f'Grid: {grid}')
 
     graph: Graph = defaultdict(defaultdict)
 
@@ -142,82 +129,37 @@ class Room:
                         expanded[f'R_{x-1}_{y}'][new_start] = 1
 
 
-        graph: Graph = defaultdict(defaultdict)
-
         n = len(self.recursive)
-
         mid = n // 2
 
-        def middle(name: str) -> bool:
-            """Is this one of the four middle entrances of the expanded room?"""
-            side, x, y = name.split('_')
-            x, y = int(x), int(y)
-            return ((side == 'T' and (x, y) == (mid, 0))
-                    or (side == 'B' and (x, y) == (mid, n - 1))
-                    or (side == 'L' and (x, y) == (0, mid))
-                    or (side == 'R' and (x, y) == (n - 1, mid)))
-
-        for start, end in [(s,e) for s in expanded for e in expanded if s != e]:
-            if not (middle(start) and middle(end)):
-                continue
-            s = start.split('_')[0]
-            e = end.split('_')[0]
-            if s not in graph:
-                graph[s] = {}
-            if e not in graph:
-                graph[e] = {}
-            weight = shortest_path(expanded, start, end)
-            if weight > 0:
-                graph[s][e] = weight
-                graph[e][s] = weight
+        names = {
+            'T': f'T_{mid}_0',
+            'B': f'B_{mid}_{n - 1}',
+            'L': f'L_0_{mid}',
+            'R': f'R_{n - 1}_{mid}',
+        }
+        graph: Graph = {side: {} for side in names}
+        for side, begin in names.items():
+            dist = distances(expanded, begin)
+            for other, finish in names.items():
+                if side != other and finish in dist:
+                    graph[side][other] = dist[finish]
 
 
         return Room(self.name, self.mundane, self.recursive, graph)
 
-
-
-def print_outer_paths(room: Room, rooms: dict[str, Room]):
-    """Expand a room and print the paths between its outer vertices."""
-    graph = room.expand(rooms).graph
-    n = str(len(room.recursive)-1)
-    def rand(name:str) -> bool:
-        x,y= None, None
-        if '_' in name:
-            name, x, y = name.split('_')
-
-        if name == 'T' and (y == '0' or y is None):
-            return True
-        if name == 'B' and (y == n or y is None):
-            return True
-        if name == 'L' and (x == '0' or x is None):
-            return True
-        if name == 'R' and (x == n or x is None):
-            return True
-
-        return False
-
-    for start, neighbours in graph.items():
-        for end, weight in neighbours.items():
-            if rand(start) and rand(end):
-                print(f'{start} -> {end}: {weight}')
+def expand_all(rooms: dict[str, Room]) -> dict[str, Room]:
+    """Expand every room one level, based on the current level."""
+    return {name: room.expand(rooms) for name, room in rooms.items()}
 
 
 def part_one(rooms: dict[str, Room]):
     """Solution to part one."""
-     
-    for _ in range(0, 8):
-        new_rooms: dict[str, Room] = {}
-        for name, room in rooms.items():
-            new_rooms[name] = room.expand(rooms)
-        rooms = new_rooms
+    rooms = expand_all(rooms)  # recursive deployment: 5x5 rooms
+    for _ in range(8):  # eight recursive expansions
+        rooms = expand_all(rooms)
 
-    # for the last expansion only T is needed
-    return rooms['T'].expand(rooms).graph['L']['R']
-
-
-def part_two(lines):
-    """Solution to part two."""
-    return 'todo'
+    return rooms['T'].graph['L']['R']
 
 
 def main():
@@ -251,8 +193,6 @@ def main():
     rooms[name] = Room(name, mundane, recursive)
 
     print('part_one', part_one(rooms))
-
-    print('part_two', part_two(rooms))
 
 
 if __name__ == '__main__':
