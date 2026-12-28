@@ -1,0 +1,51 @@
+:PROPERTIES:
+:ID:       7d30ea58-65f8-4145-8bcf-d0adccb20abb
+:END:
+#+title:#+title: 2026 Day 11: Sprawling Warehouse
+#+filetags: :python:
+
+- tags :: [[id:a8882e19-f2df-40a2-8811-38e76cde8efa][aoc2026]]
+
+* Part One
+
+* Part Two
+
+
+
+Vertaling van de voorbeelden:
+
+#+begin_src txt
+acc = acc + 48 if acc < 460
+acc = 1538 - acc
+acc = 2109 - acc if acc > 1055
+acc = acc + 513
+acc = acc + -8 if acc > 1554
+acc = 3937 - acc
+acc = 4773 - acc if acc > 2385
+acc = acc + 1 if acc > 2380
+acc = 4765 - acc if acc < 2382
+acc = acc + -1 if acc < 2384
+acc = 4769 - acc if acc < 2385
+acc = acc + -359
+#+end_src
+
+Bijvoorbeeld ~acc = acc + 48 if acc < 460~ met makkelijkere getallen: ~acc = acc + 10 if acc < 100~ 
+
+Hierbij zijn meerdere mogelijke input die hetzelfde antwoord geven:
+
+#+begin_src python :results verbatim
+output = {}
+for i in range(90,111):
+    if i < 100:
+        output[i] = i + 10
+    else:
+        output[i] = i
+
+uniq = set(output.values())
+        
+return output, uniq, len(output), len(uniq)
+#+end_src
+
+#+RESULTS:
+: ({90: 100, 91: 101, 92: 102, 93: 103, 94: 104, 95: 105, 96: 106, 97: 107, 98: 108, 99: 109, 100: 100, 101: 101, 102: 102, 103: 103, 104: 104, 105: 105, 106: 106, 107: 107, 108: 108, 109: 109, 110: 110}, {100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110}, 10)
+
