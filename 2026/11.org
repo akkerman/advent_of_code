@@ -1,16 +1,24 @@
 :PROPERTIES:
-:ID:       7d30ea58-65f8-4145-8bcf-d0adccb20abb
+:ID:       8db45764-95bc-41c2-a738-e59d9b64149c
 :END:
-#+title:#+title: 2026 Day 11: Sprawling Warehouse
+#+title: 2026 Day 11: Sprawling Warehouse
 #+filetags: :python:
 
 - tags :: [[id:a8882e19-f2df-40a2-8811-38e76cde8efa][aoc2026]]
 
 * Part One
 
+Dit is een reeks optellingen met optioneel een conditie.
+Parsen, uitschrijven en elke regel 1 voor 1 uitvoeren.
+
 * Part Two
 
+In theorie zou je nu alle input af kunnen gaan en dan de uitkomst controleren
+op 2026. Maar die brute-force lijkt me heel inefficiënt. Hoe weet ik nu wanneer
+ik moet stoppen?
 
+Moet ik nu alle sommen en condities achterstevoren doen? Ik denk dat ik niet alle getallen kan gaan 
+Vermoedelijk gaat het nu niet meer om een kleine automaat maar om een zoekprobleem. 
 
 Vertaling van de voorbeelden:
 
